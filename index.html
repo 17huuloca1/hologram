@@ -547,103 +547,85 @@
             box-sizing: border-box;
         }
 
-        /* MODERN HIGH-TECH LOADING BAR (THANH LOADING) */
+        /* GIAO DIỆN HOLO-CUBE MINIMALIST LOADING (CHUẨN VIDEO MẪU: LOADING + PIXEL 96% + NEON GREEN PILL) */
         .modern-loading-card {
             width: 100%;
-            background: linear-gradient(135deg, rgba(16, 21, 34, 0.95), rgba(11, 15, 25, 0.98));
-            border: 2px solid var(--accent);
-            border-radius: 12px;
-            padding: 12px 16px;
+            background: #000000;
+            border: 1px solid rgba(76, 255, 154, 0.28);
+            border-radius: 14px;
+            padding: 20px 18px 16px;
             margin-top: 10px;
-            box-shadow: 0 0 25px rgba(0, 242, 254, 0.25), inset 0 0 15px rgba(0, 242, 254, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), inset 0 0 24px rgba(76, 255, 154, 0.05);
             display: none;
             box-sizing: border-box;
-            animation: fadeIn 0.3s ease;
+            text-align: center;
+            animation: fadeIn 0.25s ease;
         }
 
         .loading-header-row {
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            margin-bottom: 8px;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 14px;
         }
 
         .loading-title-group {
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-weight: 700;
-            font-size: 0.86rem;
-            color: #ffffff;
+            justify-content: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #c8d2dc;
+            font-family: 'Consolas', 'Courier New', monospace;
         }
 
         .loading-title-group .pulse-icon {
-            display: inline-block;
-            animation: pulseGlow 1.2s infinite ease-in-out;
-        }
-
-        @keyframes pulseGlow {
-
-            0%,
-            100% {
-                transform: scale(1);
-                filter: drop-shadow(0 0 2px var(--accent));
-            }
-
-            50% {
-                transform: scale(1.25);
-                filter: drop-shadow(0 0 8px var(--accent));
-            }
+            display: none;
         }
 
         .loading-pct-badge {
-            font-weight: 800;
-            font-size: 1rem;
-            color: var(--accent);
+            font-weight: 900;
+            font-size: 2rem;
+            line-height: 1.05;
+            letter-spacing: 0.06em;
+            color: #ffffff;
             font-family: 'Consolas', 'Courier New', monospace;
-            text-shadow: 0 0 10px rgba(0, 242, 254, 0.7);
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
         }
 
         .loading-track-bar {
-            width: 100%;
-            height: 14px;
-            background: #070a10;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid rgba(0, 242, 254, 0.3);
+            width: min(210px, 82%);
+            height: 7px;
+            margin: 0 auto;
+            background: #102418;
+            border-radius: 999px;
+            overflow: visible;
             position: relative;
-            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
         }
 
         .loading-fill-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #00f2fe, #4facfe, #00ff88, #00f2fe);
-            background-size: 300% 100%;
-            border-radius: 10px;
-            box-shadow: 0 0 12px rgba(0, 242, 254, 0.85);
-            transition: width 0.15s ease-out;
-            animation: progressShimmer 2s infinite linear;
-        }
-
-        @keyframes progressShimmer {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            100% {
-                background-position: 100% 50%;
-            }
+            background: #4cff9a;
+            border-radius: 999px;
+            box-shadow: 0 0 10px #4cff9a, 0 0 20px rgba(76, 255, 154, 0.65);
+            transition: width 0.12s ease-out;
         }
 
         .loading-detail-row {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            margin-top: 6px;
-            font-size: 0.75rem;
-            color: var(--text-dim);
-            font-family: monospace;
+            gap: 12px;
+            margin-top: 12px;
+            font-size: 0.72rem;
+            color: rgba(148, 163, 184, 0.75);
+            font-family: 'Consolas', monospace;
         }
 
 
@@ -887,7 +869,7 @@
                 <option value="lan" selected>🏠 Wi-Fi Nhà (LAN)</option>
                 <option value="cloud">🌐 Khác Wi-Fi / 4G (Cloud)</option>
             </select>
-            <input type="text" id="connInput" class="ws-input" placeholder="192.168.1.233 hoặc HOLO-B1D8" value="192.168.1.233">
+            <input type="text" id="connInput" class="ws-input" placeholder="192.168.1.232 hoặc HOLO-B1D8" value="192.168.1.232">
             <button id="btnConnect" class="btn">Kết nối</button>
             <button id="btnResetWifi" class="btn btn-secondary" style="font-size: 0.8rem; padding: 8px 12px;"
                 title="Xóa Wi-Fi cũ để Cube phát AP cấu hình mạng mới">📶 Đổi Wi-Fi</button>
@@ -911,7 +893,7 @@
             <!-- Cảnh báo kết nối nếu chưa kết nối -->
             <div id="connWarningBanner"
                 style="display: none; background: rgba(255, 68, 68, 0.15); border: 1px solid #ff4444; color: #ff6666; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; margin-bottom: 8px; text-align: center;">
-                ⚠️ Bạn chưa kết nối với Cube! Hãy nhập IP (VD: <strong>192.168.1.233</strong>) hoặc mã Cloud 4G (<strong>HOLO-B1D8</strong>) rồi bấm <strong>Kết nối</strong>.
+                ⚠️ Bạn chưa kết nối với Cube! Hãy nhập IP (VD: <strong>192.168.1.232</strong>) hoặc mã Cloud 4G (<strong>HOLO-B1D8</strong>) rồi bấm <strong>Kết nối</strong>.
             </div>
 
             <div class="canvas-container-outer">
@@ -974,6 +956,17 @@
                             Dọc</button>
                         <button type="button" class="tool-btn rot-btn" data-rot="3" title="Xoay 270° Ngang">270°
                             Ngang</button>
+                    </div>
+                    <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                            <span style="font-size: 0.78rem; font-weight: 700; color: var(--neon-green);">🪞 Lật Ảnh Như Trong Gương:</span>
+                            <span class="mirror-status-pill" style="font-size: 0.7rem; color: var(--accent);">Đang lật ngang</span>
+                        </div>
+                        <select class="mirror-mode-select" style="width: 100%; background: var(--bg-card); color: var(--neon-green); border: 1px solid rgba(0,255,136,0.45); padding: 7px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; cursor: pointer; outline: none;">
+                            <option value="1" selected>🪞 Lật Gương Ngang (Trái ⇋ Phải - Chuẩn Gương)</option>
+                            <option value="2">🔃 Lật Gương Dọc (Trên ⇋ Dưới)</option>
+                            <option value="0">🖼️ Bình thường (Không lật)</option>
+                        </select>
                     </div>
                 </div>
 
@@ -1071,6 +1064,14 @@
                 <div class="preview-pane">
                     <p style="font-size: 0.8rem; color: var(--text-dim);">Xem trước trên màn hình TFT (240×240):</p>
                     <canvas id="previewCanvas" width="240" height="240"></canvas>
+                    <div style="width: 100%; margin-top: 8px; text-align: left;">
+                        <label style="font-size: 0.74rem; color: var(--neon-green); font-weight: 700;">🪞 Chế độ Lật Gương khi chiếu:</label>
+                        <select class="mirror-mode-select" style="width: 100%; margin-top: 3px; background: var(--bg-card); color: var(--neon-green); border: 1px solid rgba(0,255,136,0.45); padding: 6px 8px; border-radius: 6px; font-size: 0.79rem; font-weight: 700; cursor: pointer;">
+                            <option value="1" selected>🪞 Lật Gương Ngang (Trái ⇋ Phải)</option>
+                            <option value="2">🔃 Lật Gương Dọc (Trên ⇋ Dưới)</option>
+                            <option value="0">🖼️ Bình thường (Không lật)</option>
+                        </select>
+                    </div>
                     <button type="button" id="btnSnapFullTab2" class="btn btn-secondary" style="width: 100%; margin-top: 8px; font-size: 0.8rem; padding: 6px 10px;">⛶ Chọn Khung Vuông Tối Đa (1:1)</button>
                     <div id="tab2GifNameWrap" style="display: none; width: 100%; margin-top: 8px; text-align: left;">
                         <label style="font-size: 0.74rem; color: var(--accent); font-weight: 600;">📝 Đặt tên lưu vào Thẻ nhớ (.gif):</label>
@@ -1350,6 +1351,20 @@
                 </div>
             </div>
 
+            <!-- Chế độ Lật Ảnh Gương (Chuẩn phản xạ lăng kính Hologram) -->
+            <div
+                style="background: linear-gradient(145deg, rgba(16,32,28,0.95), rgba(14,22,38,0.95)); padding: 12px 14px; border-radius: 8px; border: 1px solid rgba(0, 255, 136, 0.45); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div style="flex: 1; min-width: 200px;">
+                    <strong style="font-size: 0.88rem; color: var(--neon-green);">🪞 Lật Ảnh Như Trong Gương (Chuẩn Lăng Kính Hologram):</strong>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);" id="mirrorModeDesc">Đang bật Lật Gương Ngang (Trái ⇋ Phải) giúp hình phản chiếu qua gương kính thuận chiều 100%</div>
+                </div>
+                <select class="mirror-mode-select" style="min-width: 235px; background: var(--bg-card); color: var(--neon-green); border: 1px solid rgba(0,255,136,0.5); padding: 8px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; outline: none;">
+                    <option value="1" selected>🪞 Lật Gương Ngang (Trái ⇋ Phải)</option>
+                    <option value="2">🔃 Lật Gương Dọc (Trên ⇋ Dưới)</option>
+                    <option value="0">🖼️ Bình thường (Không lật)</option>
+                </select>
+            </div>
+
             <!-- Hệ màu màn hình (Sửa lệch màu Đỏ / Xanh) -->
             <div
                 style="background: var(--bg-card); padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
@@ -1393,13 +1408,18 @@
                             style="display: block; width: 100%; height: 100%; image-rendering: pixelated;"></canvas>
                     </div>
                     <div class="canvas-hud-footer" style="max-width: 280px;">
-                        <span>🐱 Kawaii Space Cat • Sprite PSRAM</span>
+                        <span>🐱 Kawaii Space Cat • <span class="mirror-status-pill">Lật Gương</span></span>
                         <span id="clockFpsCounter">0% Chớp Giật</span>
                     </div>
                 </div>
 
                 <div
                     style="width: 100%; max-width: 280px; display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+                    <select class="mirror-mode-select" style="width: 100%; background: var(--bg-card); color: var(--neon-green); border: 1px solid rgba(0,255,136,0.5); padding: 8px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; outline: none;">
+                        <option value="1" selected>🪞 Chiếu Lật Gương Ngang (Trái ⇋ Phải)</option>
+                        <option value="2">🔃 Chiếu Lật Gương Dọc (Trên ⇋ Dưới)</option>
+                        <option value="0">🖼️ Chiếu Bình Thường (Không lật)</option>
+                    </select>
                     <button id="btnPlayClockOnCube" class="btn"
                         style="width: 100%; min-height: 46px; font-size: 0.95rem; font-weight: bold; background: linear-gradient(135deg, #ff75b5 0%, #4cedff 100%); color: #000; box-shadow: 0 0 16px rgba(255, 117, 181, 0.45);">
                         🐱 Chiếu Đồng Hồ Kawaii Lên Cube
@@ -2139,6 +2159,15 @@
         let pendingUploadAckResolver = null;
         let pendingUploadAckTargetSeq = -1;
         let latestMediaListData = null;
+        // Mặc định BẬT Lật Gương Ngang (1: Trái ⇋ Phải, như nhìn trong gương)
+        let currentMirrorMode = parseInt(localStorage.getItem('holo_mirror_mode') ?? '1');
+        if (![0, 1, 2].includes(currentMirrorMode)) currentMirrorMode = 1;
+        let cubeSupportsHwMirror = false;
+        let hasSyncedMirrorToHw = false;
+        let legacyMirroredClockTimer = null;
+        let legacyClockSending = false;
+        let legacyClockFirstFrame = true;
+        let isScanningLanIp = false;
 
         const connTypeSelect = document.getElementById('connTypeSelect');
         const connInput = document.getElementById('connInput');
@@ -2179,6 +2208,19 @@
                 }
                 if (msg.type === 'media_list') {
                     latestMediaListData = msg;
+                    if (msg.hwMirror === true) {
+                        cubeSupportsHwMirror = true;
+                        if (!hasSyncedMirrorToHw) {
+                            hasSyncedMirrorToHw = true;
+                            if (typeof msg.mirror === 'number' && msg.mirror !== currentMirrorMode) {
+                                sendCommand({ cmd: 'set_mirror', val: currentMirrorMode });
+                            }
+                        } else if (typeof msg.mirror === 'number' && msg.mirror !== currentMirrorMode) {
+                            currentMirrorMode = msg.mirror;
+                            localStorage.setItem('holo_mirror_mode', String(currentMirrorMode));
+                            if (typeof syncMirrorControlsUI === 'function') syncMirrorControlsUI();
+                        }
+                    }
                     if (typeof renderSdMediaListUI === 'function') {
                         renderSdMediaListUI(msg);
                     }
@@ -2235,7 +2277,7 @@
                 } else if (window.location.hostname && /^(\d{1,3}\.){3}\d{1,3}$/.test(window.location.hostname)) {
                     connInput.value = `ws://${window.location.hostname}:81`;
                 } else {
-                    connInput.value = "192.168.1.233";
+                    connInput.value = "192.168.1.232";
                 }
             }
         }
@@ -2260,6 +2302,9 @@
         }
 
         function disconnectAll() {
+            if (typeof stopLegacyMirroredClockStream === 'function') stopLegacyMirroredClockStream();
+            cubeSupportsHwMirror = false;
+            hasSyncedMirrorToHw = false;
             if (ws) {
                 try { ws.close(); } catch (e) { }
                 ws = null;
@@ -2321,6 +2366,7 @@
                 });
 
                 mqttClient.on('connect', () => {
+                    hasSyncedMirrorToHw = false;
                     log(`🟢 Kết nối từ xa thành công tới [${devId}]! Đang tải danh sách Thẻ nhớ...`);
                     statusText.textContent = `Cloud: ${devId}`;
                     statusBadge.className = "status-badge connected";
@@ -2385,6 +2431,7 @@
 
                 ws.onopen = () => {
                     currentConnType = 'lan';
+                    hasSyncedMirrorToHw = false;
                     log(`🟢 Kết nối LAN thành công tới ${hostOnly}! Đang tải danh sách Thẻ nhớ...`);
                     statusText.textContent = `LAN: ${hostOnly}`;
                     statusBadge.className = "status-badge connected";
@@ -2404,9 +2451,12 @@
                 };
 
                 ws.onerror = () => {
-                    log(`⚠️ Không kết nối được LAN ${wsUrl}. Nếu bạn đang dùng khác Wi-Fi hoặc 4G, hãy chọn "🌐 Khác Wi-Fi / 4G (Cloud)" và nhập mã HOLO-B1D8!`);
-                    statusText.textContent = "Lỗi kết nối IP";
+                    log(`⚠️ Không kết nối được LAN ${wsUrl}. Đang tự động dò tìm IP mới của Cube trong mạng Wi-Fi...`);
+                    statusText.textContent = "Đang dò IP Cube...";
                     statusBadge.className = "status-badge";
+                    if (typeof autoDiscoverCubeOnSubnet === 'function') {
+                        autoDiscoverCubeOnSubnet(hostOnly);
+                    }
                 };
 
                 ws.onmessage = (event) => {
@@ -2423,6 +2473,9 @@
 
         // Hàm phát lệnh JSON thống nhất
         function sendCommand(obj) {
+            if (obj && obj.cmd && !['clock', 'clock_sync', 'clock_wifi_geo', 'list_media', 'set_color_order', 'set_mirror', 'align'].includes(obj.cmd)) {
+                if (typeof stopLegacyMirroredClockStream === 'function') stopLegacyMirroredClockStream();
+            }
             if (!isConnected()) {
                 showConnWarning("⚠️ Chưa kết nối với Cube! Hãy nhập IP hoặc mã Cloud (HOLO-B1D8) rồi bấm <strong>Kết nối</strong>.");
                 return false;
@@ -2623,12 +2676,13 @@
 
             if (realtimeToggle.checked) {
                 const drawColor = (currentTool === 'eraser') ? '#000000' : currentColor;
+                const mp = mirrorPointIfNeeded(p.x, p.y);
                 sendCommand({
                     cmd: "line",
-                    x0: p.x,
-                    y0: p.y,
-                    x1: p.x,
-                    y1: p.y,
+                    x0: mp.x,
+                    y0: mp.y,
+                    x1: mp.x,
+                    y1: mp.y,
                     c: hexToRgb565(drawColor),
                     w: brushSize
                 });
@@ -2662,12 +2716,14 @@
             // Gửi Real-time nếu bật chế độ
             if (realtimeToggle.checked) {
                 const col565 = hexToRgb565(drawColor);
+                const mp0 = mirrorPointIfNeeded(lastX, lastY);
+                const mp1 = mirrorPointIfNeeded(p.x, p.y);
                 sendCommand({
                     cmd: "line",
-                    x0: lastX,
-                    y0: lastY,
-                    x1: p.x,
-                    y1: p.y,
+                    x0: mp0.x,
+                    y0: mp0.y,
+                    x1: mp1.x,
+                    y1: mp1.y,
                     c: col565,
                     w: brushSize
                 });
@@ -2717,8 +2773,9 @@
             const targetW = 240;
             const targetH = 240;
 
-            log(`🚀 Bắt đầu gửi ảnh (${targetW}x${targetH}) lên màn hình Cube...`);
-            const tempCtx = sourceCanvas.getContext('2d');
+            log(`🚀 Bắt đầu gửi ảnh (${targetW}x${targetH}${currentMirrorMode === 1 ? ' • Lật Gương Ngang' : (currentMirrorMode === 2 ? ' • Lật Gương Dọc' : '')}) lên màn hình Cube...`);
+            const effectiveCanvas = getMirroredCanvasIfNeeded(sourceCanvas);
+            const tempCtx = effectiveCanvas.getContext('2d');
             const imgData = tempCtx.getImageData(0, 0, targetW, targetH).data;
 
             const LINES_PER_CHUNK = 8;
@@ -3394,11 +3451,12 @@
         }
 
         // Async version of sendCanvasToCube (returns promise)
-        function sendCanvasToCubeAsync(sourceCanvas) {
+        function sendCanvasToCubeAsync(sourceCanvas, skipClearFirstChunk = false) {
             return new Promise((resolve) => {
-                const targetW = sourceCanvas.width;
-                const targetH = sourceCanvas.height;
-                const tempCtx2 = sourceCanvas.getContext('2d');
+                const effectiveCanvas = getMirroredCanvasIfNeeded(sourceCanvas);
+                const targetW = effectiveCanvas.width;
+                const targetH = effectiveCanvas.height;
+                const tempCtx2 = effectiveCanvas.getContext('2d');
                 const imgData = tempCtx2.getImageData(0, 0, targetW, targetH).data;
 
                 const LINES_PER_CHUNK = 10;
@@ -3420,7 +3478,7 @@
                     const view = new DataView(buffer);
 
                     view.setUint8(0, 0x42);
-                    view.setUint8(1, chunkIdx);
+                    view.setUint8(1, skipClearFirstChunk ? (chunkIdx + 1) : chunkIdx);
                     view.setUint16(2, yStart, false);
                     view.setUint16(4, currentLines, false);
 
@@ -3798,6 +3856,10 @@
                         ctx.fillStyle = '#000000';
                         ctx.fillRect(0, 0, targetW, targetH);
 
+                        ctx.save();
+                        if (needsJsSoftwareMirror()) {
+                            applyCtx2dMirrorTransform(ctx, targetW, targetH);
+                        }
                         if (cropBoxInfo && stageCanvas && stageCanvas.width > 0) {
                             const scaleX = f.canvas.width / stageCanvas.width;
                             const scaleY = f.canvas.height / stageCanvas.height;
@@ -3814,6 +3876,7 @@
                             const dy = Math.round((targetH - dh) / 2);
                             ctx.drawImage(f.canvas, 0, 0, f.canvas.width, f.canvas.height, dx, dy, dw, dh);
                         }
+                        ctx.restore();
 
                         const imgData = ctx.getImageData(0, 0, targetW, targetH);
                         renderedFrames.push({
@@ -4435,6 +4498,175 @@
             });
         });
 
+        // ====================================================================
+        // HỆ THỐNG LẬT ẢNH NHƯ TRONG GƯƠNG (HARDWARE MADCTL + JS FALLBACK + AUTO IP)
+        // ====================================================================
+        const mirrorOffscreenCanvas = document.createElement('canvas');
+        mirrorOffscreenCanvas.width = 240;
+        mirrorOffscreenCanvas.height = 240;
+        const mirrorOffscreenCtx = mirrorOffscreenCanvas.getContext('2d', { willReadFrequently: true });
+
+        function needsJsSoftwareMirror() {
+            return (currentMirrorMode !== 0 && !cubeSupportsHwMirror);
+        }
+
+        function applyCtx2dMirrorTransform(c2d, w, h) {
+            if (currentMirrorMode === 1) {
+                c2d.translate(w, 0);
+                c2d.scale(-1, 1);
+            } else if (currentMirrorMode === 2) {
+                c2d.translate(0, h);
+                c2d.scale(1, -1);
+            }
+        }
+
+        function mirrorPointIfNeeded(x, y) {
+            if (!needsJsSoftwareMirror()) return { x, y };
+            if (currentMirrorMode === 1) return { x: 239 - x, y };
+            if (currentMirrorMode === 2) return { x, y: 239 - y };
+            return { x, y };
+        }
+
+        function getMirroredCanvasIfNeeded(srcCanvas) {
+            if (!needsJsSoftwareMirror() || !srcCanvas) return srcCanvas;
+            const w = srcCanvas.width || 240;
+            const h = srcCanvas.height || 240;
+            if (mirrorOffscreenCanvas.width !== w) mirrorOffscreenCanvas.width = w;
+            if (mirrorOffscreenCanvas.height !== h) mirrorOffscreenCanvas.height = h;
+            mirrorOffscreenCtx.save();
+            mirrorOffscreenCtx.fillStyle = '#000000';
+            mirrorOffscreenCtx.fillRect(0, 0, w, h);
+            applyCtx2dMirrorTransform(mirrorOffscreenCtx, w, h);
+            mirrorOffscreenCtx.drawImage(srcCanvas, 0, 0, w, h);
+            mirrorOffscreenCtx.restore();
+            return mirrorOffscreenCanvas;
+        }
+
+        function syncMirrorControlsUI() {
+            document.querySelectorAll('.mirror-mode-select').forEach(sel => {
+                sel.value = String(currentMirrorMode);
+            });
+            const labelMap = {
+                0: 'Bình thường',
+                1: '🪞 Lật Ngang (Trái⇋Phải)',
+                2: '🔃 Lật Dọc (Trên⇋Dưới)'
+            };
+            document.querySelectorAll('.mirror-status-pill').forEach(el => {
+                el.textContent = labelMap[currentMirrorMode] || 'Lật Gương';
+                el.style.color = currentMirrorMode === 0 ? 'var(--text-dim)' : 'var(--neon-green)';
+            });
+            const desc = document.getElementById('mirrorModeDesc');
+            if (desc) {
+                if (currentMirrorMode === 1) {
+                    desc.textContent = 'Đang bật Lật Gương Ngang (Trái ⇋ Phải) — hình ảnh lật như soi gương, phản chiếu qua lăng kính sẽ thuận chiều 100%!';
+                } else if (currentMirrorMode === 2) {
+                    desc.textContent = 'Đang bật Lật Gương Dọc (Trên ⇋ Dưới) — phù hợp khi đặt lăng kính phản xạ theo chiều dọc.';
+                } else {
+                    desc.textContent = 'Đang tắt lật gương (Hiển thị trực tiếp bình thường trên màn TFT).';
+                }
+            }
+            // Cập nhật hiệu ứng xem trước trên các ô Preview TFT 240x240 (không làm đảo tay vẽ/kéo khung cắt!)
+            const cssTf = currentMirrorMode === 1 ? 'scaleX(-1)' : (currentMirrorMode === 2 ? 'scaleY(-1)' : 'none');
+            ['previewCanvas', 'gifCropPreviewCanvas', 'videoPreviewCanvas', 'clockCanvas'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.transform = cssTf;
+            });
+        }
+
+        function stopLegacyMirroredClockStream() {
+            if (legacyMirroredClockTimer) {
+                clearInterval(legacyMirroredClockTimer);
+                legacyMirroredClockTimer = null;
+            }
+            legacyClockSending = false;
+        }
+
+        function startLegacyMirroredClockStream() {
+            stopLegacyMirroredClockStream();
+            legacyClockFirstFrame = true;
+            const pushTick = async () => {
+                if (!isConnected() || legacyClockSending || !clockCanvas) return;
+                legacyClockSending = true;
+                try {
+                    renderLiveClockCanvas();
+                    await sendCanvasToCubeAsync(clockCanvas, !legacyClockFirstFrame);
+                    legacyClockFirstFrame = false;
+                } catch (e) { }
+                legacyClockSending = false;
+            };
+            pushTick();
+            legacyMirroredClockTimer = setInterval(pushTick, 1000);
+        }
+
+        function setMirrorMode(modeVal, notifyDevice = true) {
+            currentMirrorMode = parseInt(modeVal);
+            if (![0, 1, 2].includes(currentMirrorMode)) currentMirrorMode = 1;
+            localStorage.setItem('holo_mirror_mode', String(currentMirrorMode));
+            syncMirrorControlsUI();
+
+            if (!notifyDevice || !isConnected()) return;
+
+            if (cubeSupportsHwMirror) {
+                sendCommand({ cmd: 'set_mirror', val: currentMirrorMode });
+                log(`🪞 Đã chuyển phần cứng màn hình sang: ${currentMirrorMode === 1 ? 'Lật Gương Ngang (Trái ⇋ Phải)' : (currentMirrorMode === 2 ? 'Lật Gương Dọc (Trên ⇋ Dưới)' : 'Bình thường')}`);
+            } else {
+                log(`🪞 Đã bật chế độ xuất ${currentMirrorMode === 1 ? 'Lật Gương Ngang (Trái ⇋ Phải)' : (currentMirrorMode === 2 ? 'Lật Gương Dọc (Trên ⇋ Dưới)' : 'Bình thường')}! Bấm gửi ảnh / tải lại GIF hoặc Video để áp dụng ngay.`);
+                if (legacyMirroredClockTimer && currentMirrorMode === 0) {
+                    stopLegacyMirroredClockStream();
+                    document.getElementById('btnPlayClockOnCube')?.click();
+                } else if (previewCanvas && loadedImage && !tab2PreviewTimer && document.getElementById('cropTab')?.style.display !== 'none') {
+                    sendCanvasToCube(previewCanvas);
+                }
+            }
+        }
+
+        document.querySelectorAll('.mirror-mode-select').forEach(sel => {
+            sel.addEventListener('change', (e) => setMirrorMode(e.target.value, true));
+        });
+        syncMirrorControlsUI();
+
+        async function autoDiscoverCubeOnSubnet(failedHost) {
+            if (isScanningLanIp || window.location.protocol === 'https:') return;
+            isScanningLanIp = true;
+            const parts = String(failedHost || '192.168.1.232').split('.');
+            const prefix = (parts.length === 4) ? `${parts[0]}.${parts[1]}.${parts[2]}` : '192.168.1';
+            const priorityOctets = [232, 233, 231, 234, 230, 235, 100, 101, 102, 105, 110, 50, 59];
+            for (let i = 2; i <= 254; i++) {
+                if (!priorityOctets.includes(i)) priorityOctets.push(i);
+            }
+            const batchSize = 24;
+            for (let b = 0; b < priorityOctets.length; b += batchSize) {
+                if (isConnected()) break;
+                const slice = priorityOctets.slice(b, b + batchSize);
+                const found = await Promise.any(slice.map(async (oct) => {
+                    const ip = `${prefix}.${oct}`;
+                    const ctrl = new AbortController();
+                    const t = setTimeout(() => ctrl.abort(), 650);
+                    try {
+                        const r = await fetch(`http://${ip}/status`, { signal: ctrl.signal, cache: 'no-store' });
+                        clearTimeout(t);
+                        if (!r.ok) throw new Error('not ok');
+                        const j = await r.json();
+                        if (j && j.deviceId) return ip;
+                    } catch (e) { clearTimeout(t); }
+                    throw new Error('miss');
+                })).catch(() => null);
+
+                if (found) {
+                    log(`🔍 Đã tự động tìm thấy Cube tại IP mới: ${found}! Đang kết nối...`);
+                    connInput.value = found;
+                    localStorage.setItem('hologram_last_ip', found);
+                    localStorage.setItem('hologram_ws_url', found);
+                    isScanningLanIp = false;
+                    connectLocalWs();
+                    return;
+                }
+            }
+            isScanningLanIp = false;
+            statusText.textContent = "Lỗi kết nối IP";
+            log(`⚠️ Không tìm thấy Cube trong mạng LAN. Nếu bạn đang khác Wi-Fi hoặc dùng 4G, hãy chọn "🌐 Khác Wi-Fi / 4G (Cloud)" và nhập mã HOLO-B1D8!`);
+        }
+
         setRotation(currentRotation, false);
 
         setTimeout(() => {
@@ -4450,7 +4682,7 @@
             updateInputPlaceholder();
 
             if (currentConnType === 'lan' && !isHosted) {
-                const hostIp = (window.location.hostname && /^(\d{1,3}\.){3}\d{1,3}$/.test(window.location.hostname)) ? window.location.hostname : '192.168.1.233';
+                const hostIp = (window.location.hostname && /^(\d{1,3}\.){3}\d{1,3}$/.test(window.location.hostname)) ? window.location.hostname : '192.168.1.232';
                 const savedIp = localStorage.getItem('hologram_last_ip');
                 connInput.value = (savedIp && savedIp !== '192.168.1.59') ? savedIp : hostIp;
                 connectLocalWs();
@@ -4977,6 +5209,16 @@
                     const humidity = parseInt(document.getElementById('clockHumidityInput')?.value) || 68;
                     const weather = document.getElementById('clockWeatherSelect')?.value || 'Clear';
 
+                    if (!cubeSupportsHwMirror && currentMirrorMode !== 0) {
+                        startLegacyMirroredClockStream();
+                        log(`🪞 Đang truyền trực tiếp Đồng Hồ Kawaii Lật Gương (${city}, ${temp}°C, 0% chớp giật) lên Cube!`);
+                        return;
+                    }
+
+                    stopLegacyMirroredClockStream();
+                    if (cubeSupportsHwMirror) {
+                        sendCommand({ cmd: 'set_mirror', val: currentMirrorMode });
+                    }
                     sendCommand({
                         cmd: "clock",
                         city: city,
@@ -4988,7 +5230,7 @@
                         epoch: Math.floor(Date.now() / 1000),
                         tz: -(new Date().getTimezoneOffset() / 60)
                     });
-                    log(`🐱 Đã bật Đồng Hồ Kawaii Space Cat (${city}, ${temp}°C, 0% chớp giật) trên Cube!`);
+                    log(`🐱 Đã bật Đồng Hồ Kawaii Space Cat (${city}, ${temp}°C, Lật Gương phần cứng) trên Cube!`);
                 });
             }
 
@@ -5284,7 +5526,8 @@
                         videoPreviewCtx.drawImage(workCanvas, 0, 0);
                     }
 
-                    const jpegBlob = await new Promise((r) => workCanvas.toBlob(r, 'image/jpeg', 0.72));
+                    const encodeTarget = getMirroredCanvasIfNeeded(workCanvas);
+                    const jpegBlob = await new Promise((r) => encodeTarget.toBlob(r, 'image/jpeg', 0.72));
                     const jpegBuf = new Uint8Array(await jpegBlob.arrayBuffer());
 
                     const hdr = new Uint8Array(10);
@@ -5377,6 +5620,9 @@
                     const r = await fetch(`${origin}/media_list`, { cache: 'no-store' });
                     if (!r.ok) return;
                     const data = await r.json();
+                    if (data.hwMirror === true) {
+                        cubeSupportsHwMirror = true;
+                    }
                     latestMediaListData = data;
                     renderSdMediaListUI(data);
                 } catch (e) { }
